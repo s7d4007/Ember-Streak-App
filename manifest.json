@@ -1,0 +1,19 @@
+{
+"name": "Ember — Daily Streak Tracker",
+"short_name": "Ember",
+"start_url": "./index.html",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#0B0D14",
+"theme_color": "#F97316",
+"description": "Build unstoppable daily habits with tactile streaks, milestones, and offline-first privacy.",
+"icons": [
+{
+"src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%20width%3D%22512%22%20height%3D%22512%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2228%22%20fill%3D%22%23131722%22%2F%3E%3Cpath%20d%3D%22M60%2018%20C60%2018%2092%2047%2092%2075%20C92%2094%2077%20106%2060%20106%20C43%20106%2028%2094%2028%2075%20C28%2058%2039%2044%2045%2038%20C43%2047%2048%2053%2052%2053%20C48%2039%2060%2018%2060%2018%20Z%22%20fill%3D%22%23F97316%22%2F%3E%3Cpath%20d%3D%22M60%2048%20C60%2048%2075%2064%2075%2080%20C75%2091%2068%2098%2060%2098%20C52%2098%2045%2091%2045%2080%20C45%2064%2060%2048%2060%2048%20Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3C%2Fsvg%3E",
+"sizes": "512x512",
+"type": "image/svg+xml",
+"purpose": "any maskable"
+}
+]
+}
