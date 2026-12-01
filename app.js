@@ -259,54 +259,14 @@ const TIMEZONE_OPTIONS = [
 ];
 
 // ============================================================================
-// 2. CUSTOM VECTOR APP ICON & DATA URI
+// 2. SHARED APP ICON
 // ============================================================================
 
-const EMBER_APP_ICON_SVG_STRING = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512">
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1E1B2E"/>
-      <stop offset="100%" stop-color="#0F111A"/>
-    </linearGradient>
-    <linearGradient id="flameOuter" x1="50%" y1="100%" x2="50%" y2="0%">
-      <stop offset="0%" stop-color="#EA580C"/>
-      <stop offset="60%" stop-color="#F97316"/>
-      <stop offset="100%" stop-color="#FACC15"/>
-    </linearGradient>
-    <linearGradient id="flameCore" x1="50%" y1="100%" x2="50%" y2="0%">
-      <stop offset="0%" stop-color="#FDE047"/>
-      <stop offset="100%" stop-color="#FFFFFF"/>
-    </linearGradient>
-  </defs>
-  <rect width="120" height="120" rx="28" fill="url(#bgGrad)"/>
-  <path d="M60 18 C60 18 92 47 92 75 C92 94 77 106 60 106 C43 106 28 94 28 75 C28 58 39 44 45 38 C43 47 48 53 52 53 C48 39 60 18 60 18 Z" fill="url(#flameOuter)"/>
-  <path d="M60 48 C60 48 75 64 75 80 C75 91 68 98 60 98 C52 98 45 91 45 80 C45 64 60 48 60 48 Z" fill="url(#flameCore)"/>
-</svg>`;
+const EMBER_APP_ICON_URL = './assets/ember.svg';
 
-const EMBER_APP_ICON_DATA_URI = `data:image/svg+xml;utf8,${encodeURIComponent(EMBER_APP_ICON_SVG_STRING)}`;
-
-const EmberAppIcon = ({ size = 40, accentTheme, className = '' }) => {
-  const uid = useRef(`appicon_${Math.random().toString(36).slice(2, 8)}`).current;
-  const primary = accentTheme?.primary || '#F97316';
-  const secondary = accentTheme?.secondary || '#FACC15';
-
+const EmberAppIcon = ({ size = 40, className = '' }) => {
   return (
-    <svg viewBox="0 0 120 120" width={size} height={size} className={`rounded-2xl flex-shrink-0 ${className}`} aria-label="Ember App Icon">
-      <defs>
-        <linearGradient id={`${uid}_bg`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#1E2235" />
-          <stop offset="100%" stopColor="#0E111B" />
-        </linearGradient>
-        <linearGradient id={`${uid}_flame`} x1="50%" y1="100%" x2="50%" y2="0%">
-          <stop offset="0%" stopColor={primary} />
-          <stop offset="100%" stopColor={secondary} />
-        </linearGradient>
-      </defs>
-      <rect width="120" height="120" rx="28" fill={`url(#${uid}_bg)`} />
-      <rect x="2" y="2" width="116" height="116" rx="26" fill="none" stroke={primary} strokeOpacity="0.35" strokeWidth="3" />
-      <path d="M60 18 C60 18 92 47 92 75 C92 94 77 106 60 106 C43 106 28 94 28 75 C28 58 39 44 45 38 C43 47 48 53 52 53 C48 39 60 18 60 18 Z" fill={`url(#${uid}_flame)`} />
-      <path d="M60 50 C60 50 74 65 74 80 C74 91 67 98 60 98 C53 98 46 91 46 80 C46 65 60 50 60 50 Z" fill="#FFFFFF" opacity="0.92" />
-    </svg>
+    <img src={EMBER_APP_ICON_URL} width={size} height={size} className={`rounded-2xl flex-shrink-0 ${className}`} alt="Ember App Icon" />
   );
 };
 
@@ -2402,7 +2362,7 @@ function SettingsPage({
         updateSetting('notificationsEnabled', true);
         new Notification('Ember Streak Reminders Active', {
           body: `Hi ${appState.userName}, we'll remind you at ${settings.dailyReminderTime} to protect your streak!`,
-          icon: EMBER_APP_ICON_DATA_URI
+          icon: EMBER_APP_ICON_URL
         });
         showToast('Notification permission granted!', 'success');
       } else {
@@ -2422,7 +2382,7 @@ function SettingsPage({
     if (Notification.permission === 'granted') {
       new Notification('Ember Daily Check-In', {
         body: `Keep your flame alive, ${appState.userName}! Tap to complete today's habits.`,
-        icon: EMBER_APP_ICON_DATA_URI
+        icon: EMBER_APP_ICON_URL
       });
       showToast('Test notification dispatched!', 'success');
     } else {

@@ -3,7 +3,8 @@ const APP_SHELL = [
   './',
   './index.html',
   './app.js',
-  './manifest.json'
+  './manifest.json',
+  './assets/ember.svg'
 ];
 
 self.addEventListener('install', (event) => {
